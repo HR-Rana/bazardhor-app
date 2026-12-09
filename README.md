@@ -1,13 +1,14 @@
 # Project Name
 
-## Baszardhor app
+## Bazardhor app
 
 ### Description:
 
-```bash
+this is a web application, where public can check the daily grocery product price list,
+and compare its to others market price list..
+it's very simple to use, and also should to registration for see the full details of product market value.
 
-    this is a web application, where public can check the daily grocery product price list, and compare its to others market price list.. it's very simple to use, and also should to registration for see the full details of product market value.
-```
+---
 
 ## Technologies are used:
 
