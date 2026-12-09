@@ -4,30 +4,26 @@ import logo from "@/app/img/logo-icon.png";
 import Marque from "./marque";
 import BanglaDate from "../banglaDate/banglaDate";
 import Image from "next/image";
-import ProfileIcon from "../profileIcon/ProfileIcon";
 import AuthNav from "./AuthNav";
-// import "MarqueeText/styles.css";
+import LinkTags from "./LinkTags";
+import { Suspense } from "react";
+
+interface NavItem {
+  name: string;
+  slug: string;
+  icon: string;
+}
 
 export default async function NavItems() {
-  const categoryIcons: Record<string, string> = {
-    চাল: "🌾",
-    ডাল: "🫘",
-    তেল: "🛢️",
-    সবজি: "🥬",
-    মাছ: "🐟",
-    মাংস: "🍗",
-    ফল: "🍎",
-    মসলা: "🌶️",
-  };
   const getData = await getAllData();
-  const navItems = [
-    ...new Map(
-      getData?.map((item: any) => [
-        item.category,
+  const navItems: NavItem[] = [
+    ...new Map<string, NavItem>(
+      (getData ?? []).map((item: any) => [
+        String(item.category),
         {
-          name: item.categoryNameBn,
-          slug: item.category,
-          icon: item.categoryIcon || "📦",
+          name: String(item.categoryNameBn ?? ""),
+          slug: String(item.category ?? ""),
+          icon: String(item.categoryIcon || "📦"),
         },
       ]),
     ).values(),
@@ -36,7 +32,7 @@ export default async function NavItems() {
   return (
     <main className="bg-white">
       <div className="container mx-auto">
-        <div className="flex  justify-between items-center p-4">
+        <div className="flex justify-between items-center p-4">
           <div className="logo flex items-center gap-5">
             <span>
               <Image src={logo} width={30} className="text-2xl" alt="logo" />
@@ -57,17 +53,9 @@ export default async function NavItems() {
         </div>
 
         <div className="menu-items overflow-x-auto">
-          <div className="flex min-w-[750px]">
-            {navItems?.map((item: any) => (
-              <Link
-                key={item.name}
-                href={`/category/${item.slug}`}
-                className="px-4 py-2 hover:bg-gray-300 rounded"
-              >
-                {item.icon} {item.name}
-              </Link>
-            ))}
-          </div>
+          <Suspense fallback={<div>Loading...</div>}>
+            <LinkTags navItems={navItems} />
+          </Suspense>
         </div>
       </div>
 
