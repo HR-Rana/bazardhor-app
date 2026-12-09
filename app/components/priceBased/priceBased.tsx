@@ -51,11 +51,11 @@ export default async function PriceBased() {
                     </span>{" "}
                     টাকা
                   </h4>
-                  <p>
+                  <div>
                     <p className="text-sm bg-gray-100 rounded-2xl py-2 px-2 text-red-500 font-semibold">
                       ▲ {product.change.pct} %
                     </p>
-                  </p>
+                  </div>
                 </div>
               </div>
             </Link>
@@ -83,19 +83,19 @@ export default async function PriceBased() {
                 </div>
                 <br />
                 <div className="flex justify-between items-center">
-                  <p className="text-gray-600">
+                  <div className="text-gray-600">
                     <p className="text-sm">আজকের দাম</p>
                     <span className="font-bold text-2xl">
                       {" "}
                       {product.today}
                     </span>{" "}
                     টাকা
-                  </p>
-                  <p>
+                  </div>
+                  <div>
                     <p className="text-sm bg-gray-100 rounded-2xl py-2 px-2 text-red-500 font-semibold">
                       ▲ {product.change.pct} %
                     </p>
-                  </p>
+                  </div>
                 </div>
               </div>
             </Link>
@@ -130,11 +130,11 @@ export default async function PriceBased() {
                     </span>{" "}
                     টাকা
                   </h6>
-                  <p>
+                  <div>
                     <p className="text-sm bg-gray-100 rounded-2xl py-2 px-2 text-red-500 font-semibold">
                       ▲ {product.change.pct} %
                     </p>
-                  </p>
+                  </div>
                 </div>
               </div>
             </Link>

@@ -18,10 +18,9 @@ interface PropsType {
 
 export default function PriceExplain({ data }: PropsType) {
   const market = data.markets;
-  console.log(market);
 
   const lowPrice = Math.min(...market.map((item) => item.min));
-  console.log("price", lowPrice);
+
   const highPrice = Math.max(...market.map((item) => item.max));
 
   return (
@@ -57,14 +56,13 @@ export default function PriceExplain({ data }: PropsType) {
         <h3 className="pt-8 text-xl font-semibold">বাজারভিত্তিক আজকের দাম</h3>
         <div className=" mt-5  overflow-x-auto rounded-2xl border-2 border-gray-100">
           <table className="min-w-[750px] w-full">
-            <thead className="min-w-full [&>th]:p-3 text-left! h-8 px-5!">
-              {/* <tr className="flex justify-around"> */}
-              <th className="px-3">বাজার</th>
-              <th>বিভাগ</th>
-              <th>সর্বনিম্ন</th>
-              <th>সর্বাধিক</th>
-              <th>গড়</th>
-              {/* </tr> */}
+            <thead className="min-w-full [&>tr>th]:p-3 text-left! h-8 px-5!">
+              <tr>
+                <th className="px-3">বাজার</th>
+                <th>বিভাগ</th>
+                <th>সর্বনিম্ন</th>
+                <th>সর্বাধিক</th>
+              </tr>
             </thead>
             <tbody>
               {market.map((items) => {

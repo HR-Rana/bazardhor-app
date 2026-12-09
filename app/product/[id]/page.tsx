@@ -58,14 +58,14 @@ async function ProductContent({ params }: ParamsProps) {
             <p>আজকের দাম</p>
             <h4 className="text-3xl font-semibold">{data.today}</h4>
             <p>টাকা / কেজি</p>
-            <p className="text-red-500">
+            <div className="text-red-500">
               {data.change.dir === "up"
                 ? "▲"
                 : data.change.dir === "down"
                   ? "▼"
                   : "—"}
               {data.change.pct} %
-            </p>
+            </div>
           </div>
         </div>
 

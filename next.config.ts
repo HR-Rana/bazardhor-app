@@ -15,11 +15,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
-   images: {
+  images: {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "lh3.googleusercontent.com",
+        hostname: "**",
+        // hostname: "lh3.googleusercontent.com",
       },
     ],
   },
