@@ -19,7 +19,8 @@ it's very simple to use, and also should to registration for see the full detail
 
 ## features
 
-=> Grocery Product Pricing
-=> Price compare with tohers market
-=> Login and Registration
-=> user profile
+Grocery Product Pricing
+Price compare with tohers market
+Login and Registration
+user profile
+product details
